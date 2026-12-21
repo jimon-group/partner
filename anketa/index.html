@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Анкета партнёра</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--ink:#1A1714;--ivory:#F5EFE2;--paper:#FBF7EC;--jade:#3E5C4B;--gold:#C9A227;--gold-dk:#6b5410;--cinnabar:#C23B22;--muted:#5E574C;--err:#B3261E;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ivory);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,Arial,sans-serif;min-height:100vh;padding:18px 16px 40px}
+.wrap{max-width:520px;margin:0 auto}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.seal{width:44px;height:44px;background:var(--cinnabar);color:var(--ivory);display:grid;place-items:center;font:600 26px "Noto Serif SC","Songti SC",serif;border-radius:3px;transform:rotate(4deg);flex:none}
+h1{font:700 26px/1.15 Georgia,"Times New Roman",serif}
+.sub{color:var(--muted);font-size:14px;margin:10px 0 18px}
+.card{background:var(--paper);border:1px solid rgba(201,162,39,.45);border-radius:14px;padding:18px 16px}
+label{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--jade);margin:14px 0 6px}
+label:first-child{margin-top:0}
+.opt{font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)}
+input[type=text],input[type=tel],select{width:100%;font:inherit;padding:12px 13px;border:1.5px solid #cfc6af;border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:3px solid rgba(201,162,39,.45);border-color:var(--gold)}
+input[readonly]{background:#f0eadb;color:var(--muted)}
+.bad{border-color:var(--err)!important}
+.msg{color:var(--err);font-size:13px;margin-top:5px;display:none}
+.msg.on{display:block}
+.hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:14px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink)}
+.check input{margin-top:4px;width:20px;height:20px;accent-color:var(--jade);flex:none}
+button{width:100%;margin-top:18px;font:700 17px "Segoe UI",system-ui,Arial,sans-serif;padding:14px;border:0;border-radius:12px;background:var(--jade);color:#F4E4B0;cursor:pointer}
+button:disabled{opacity:.55}
+.test{display:none;margin-top:16px;background:#fff6d6;border:1px dashed var(--gold);border-radius:10px;padding:12px;font-size:13px;white-space:pre-wrap;word-break:break-word}
+.test.on{display:block}
+.foot{font-size:12.5px;color:var(--muted);margin-top:14px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head"><div class="seal">莲</div><h1>Анкета партнёра</h1></div>
+  <p class="sub" id="sub">Заполните данные, чтобы открыть личный кабинет партнёра в боте.</p>
+
+  <form class="card" id="f" novalidate autocomplete="off">
+    <label for="fn">Имя и фамилия</label>
+    <input type="text" id="fn" maxlength="80" placeholder="Например: Анна Иванова" autocomplete="name">
+    <div class="msg" id="e_fn">Напишите, пожалуйста, имя и фамилию.</div>
+
+    <label for="tg">Telegram</label>
+    <input type="text" id="tg" maxlength="40" placeholder="@ваш_ник">
+    <div class="hint" id="tg_hint">Если ника нет, оставьте поле пустым.</div>
+    <div class="msg" id="e_tg">Ник пишется латиницей, цифрами и знаком _ (от 5 знаков).</div>
+
+    <label for="pid">Личный ID партнёра</label>
+    <input type="text" id="pid" inputmode="numeric" maxlength="20" placeholder="Номер, который выдала компания">
+    <div class="msg" id="e_pid">Неверный ID. ID состоит только из цифр, без пробелов и букв, например 1234567890.</div>
+
+    <label for="ph">Телефон <span class="opt">(по желанию)</span></label>
+    <input type="tel" id="ph" maxlength="25" placeholder="+7 900 123-45-67">
+    <div class="hint">С кодом страны: +7 для России, +375, +380 и так далее.</div>
+    <div class="msg" id="e_ph">Проверьте номер. Он пишется с кодом страны, например +7 900 123-45-67 (от 10 до 15 цифр).</div>
+
+    <div class="row">
+      <div>
+        <label for="co">Страна</label>
+        <select id="co"><option value="Россия">Россия</option><option value="other">Другая страна</option></select>
+      </div>
+      <div>
+        <label for="ci">Город</label>
+        <input type="text" id="ci" maxlength="60" placeholder="Город" autocomplete="address-level2">
+      </div>
+    </div>
+    <div id="co2w" class="hidden">
+      <label for="co2">Название страны</label>
+      <input type="text" id="co2" maxlength="60" placeholder="Страна">
+      <div class="msg" id="e_co2">Напишите название страны.</div>
+    </div>
+    <div class="msg" id="e_ci">Напишите город.</div>
+
+    <label class="check" for="ok"><input type="checkbox" id="ok"><span>Согласен(на) на обработку персональных данных. Данные видят владелец бота и пригласивший меня партнёр.</span></label>
+    <div class="msg" id="e_ok">Нужно согласие, чтобы продолжить.</div>
+
+    <button type="submit" id="go">Отправить анкету</button>
+    <div class="test" id="test"></div>
+  </form>
+  <p class="foot">Данные можно изменить позже в кабинете. ID меняется только через поддержку.</p>
+</div>
+
+<script>
+(function(){
+  var tgw=window.Telegram&&window.Telegram.WebApp, inTg=!!(tgw&&tgw.initData);
+  var $=function(i){return document.getElementById(i)};
+  if(tgw){try{tgw.ready();tgw.expand();}catch(e){}}
+  if(inTg&&tgw.initDataUnsafe&&tgw.initDataUnsafe.user){
+    var u=tgw.initDataUnsafe.user;
+    if(u.username){$('tg').value='@'+u.username;$('tg').readOnly=true;$('tg_hint').textContent='Ник взят из Вашего аккаунта.';}
+    if(u.first_name&&!$('fn').value){ $('fn').placeholder=(u.first_name+' '+(u.last_name||'Фамилия')).trim(); }
+  }
+  $('co').addEventListener('change',function(){$('co2w').classList.toggle('hidden',this.value!=='other')});
+
+  // Режим «Изменить данные»: адрес ...?edit=1&fn=Имя+Фамилия&ph=+7...&co=Россия&ci=Город (ID не показываем и не меняем)
+  var Q=new URLSearchParams(location.search), EDIT=Q.get('edit')==='1';
+  if(EDIT){
+    $('pid').previousElementSibling.classList.add('hidden'); $('pid').classList.add('hidden');
+    $('sub').textContent='Здесь можно изменить свои данные. ID меняется только через поддержку.';
+    $('go').textContent='Сохранить';
+    if(Q.get('fn')) $('fn').value=Q.get('fn').slice(0,80);
+    if(Q.get('ph')) $('ph').value=Q.get('ph').slice(0,25);
+    if(Q.get('ci')) $('ci').value=Q.get('ci').slice(0,60);
+    var c=Q.get('co');
+    if(c&&c!=='Россия'){$('co').value='other';$('co2w').classList.remove('hidden');$('co2').value=c.slice(0,60);}
+  }
+
+  // Телефон без масок. Принимаем любой номер с кодом страны (+ и 10-15 цифр).
+  // Российские 8 900..., 7 900..., 900... приводим к +7. Возвращает '' (пусто), '+7900...' или null (ошибка).
+  function normPhone(s){
+    s=(s||'').trim(); if(!s) return '';
+    if(!/^[0-9+\-\s()]+$/.test(s)) return null;
+    var d=s.replace(/\D/g,'');
+    if(s.charAt(0)==='+'){
+      if(d.length<10||d.length>15) return null;
+      if(d.charAt(0)==='7'&&d.length!==11) return null;
+      return '+'+d;
+    }
+    if(d.length===11&&(d.charAt(0)==='8'||d.charAt(0)==='7')) return '+7'+d.slice(1);
+    if(d.length===10&&d.charAt(0)==='9') return '+7'+d;
+    return null;
+  }
+  function flag(id,bad){var inp=$(id.replace('e_',''));if(inp)inp.classList.toggle('bad',bad);$(id).classList.toggle('on',bad);return !bad}
+  function validate(){
+    var ok=true,v;
+    v=$('fn').value.trim().split(/\s+/).filter(Boolean); ok=flag('e_fn',v.length<2||$('fn').value.trim().length>80)&&ok;
+    var tg=$('tg').value.trim(); var tgBad=false;
+    if(tg){var t=tg.replace(/^@/,''); tgBad=!/^[A-Za-z0-9_]{5,32}$/.test(t);}
+    ok=flag('e_tg',tgBad)&&ok;
+    if(!EDIT) ok=flag('e_pid',!/^[0-9]{8,12}$/.test($('pid').value))&&ok;
+    var ph=$('ph').value.trim(); var phBad=false;
+    if(ph){phBad=normPhone(ph)===null;}
+    ok=flag('e_ph',phBad)&&ok;
+    ok=flag('e_ci',$('ci').value.trim().length<2)&&ok;
+    if($('co').value==='other'){ok=flag('e_co2',$('co2').value.trim().length<2)&&ok;}
+    $('e_ok').classList.toggle('on',!$('ok').checked); ok=$('ok').checked&&ok;
+    return ok;
+  }
+  $('f').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if(!validate()){var b=document.querySelector('.msg.on');if(b)b.scrollIntoView({block:'center',behavior:'smooth'});return;}
+    var tg=$('tg').value.trim().replace(/^@/,'');
+    var data={v:1,edit:EDIT,full_name:$('fn').value.trim().replace(/\s+/g,' '),username:tg,partner_id:EDIT?'':$('pid').value,
+      phone:normPhone($('ph').value),country:$('co').value==='other'?$('co2').value.trim():'Россия',
+      city:$('ci').value.trim(),consent:true};
+    if(inTg){ try{tgw.sendData(JSON.stringify(data));}catch(e){$('test').textContent='Не удалось отправить. Закройте окно и откройте анкету ещё раз.';$('test').classList.add('on');} }
+    else{ $('test').textContent='Тестовый режим: страница открыта не в Telegram, данные никуда не отправлены.\n\n'+JSON.stringify(data,null,2); $('test').classList.add('on'); }
+  });
+})();
+</script>
+</body>
+</html>
