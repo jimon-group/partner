@@ -47,11 +47,6 @@ button:disabled{opacity:.55}
     <input type="text" id="fn" maxlength="80" placeholder="Например: Анна Иванова" autocomplete="name">
     <div class="msg" id="e_fn">Напишите, пожалуйста, имя и фамилию.</div>
 
-    <label for="tg">Telegram</label>
-    <input type="text" id="tg" maxlength="40" placeholder="@ваш_ник">
-    <div class="hint" id="tg_hint">Если ника нет, оставьте поле пустым.</div>
-    <div class="msg" id="e_tg">Ник пишется латиницей, цифрами и знаком _ (от 5 знаков).</div>
-
     <label for="pid">Личный ID партнёра</label>
     <input type="text" id="pid" inputmode="numeric" maxlength="20" placeholder="Номер, который выдала компания">
     <div class="msg" id="e_pid">Неверный ID. ID состоит только из цифр, без пробелов и букв, например 1234567890.</div>
@@ -89,14 +84,9 @@ button:disabled{opacity:.55}
 
 <script>
 (function(){
-  var tgw=window.Telegram&&window.Telegram.WebApp, inTg=!!(tgw&&tgw.initData);
+  var tgw=window.Telegram&&window.Telegram.WebApp, inTg=!!(tgw&&(tgw.initData||(tgw.platform&&tgw.platform!=='unknown')));
   var $=function(i){return document.getElementById(i)};
   if(tgw){try{tgw.ready();tgw.expand();}catch(e){}}
-  if(inTg&&tgw.initDataUnsafe&&tgw.initDataUnsafe.user){
-    var u=tgw.initDataUnsafe.user;
-    if(u.username){$('tg').value='@'+u.username;$('tg').readOnly=true;$('tg_hint').textContent='Ник взят из Вашего аккаунта.';}
-    if(u.first_name&&!$('fn').value){ $('fn').placeholder=(u.first_name+' '+(u.last_name||'Фамилия')).trim(); }
-  }
   $('co').addEventListener('change',function(){$('co2w').classList.toggle('hidden',this.value!=='other')});
 
   // Режим «Изменить данные»: адрес ...?edit=1&fn=Имя+Фамилия&ph=+7...&co=Россия&ci=Город (ID не показываем и не меняем)
@@ -131,9 +121,6 @@ button:disabled{opacity:.55}
   function validate(){
     var ok=true,v;
     v=$('fn').value.trim().split(/\s+/).filter(Boolean); ok=flag('e_fn',v.length<2||$('fn').value.trim().length>80)&&ok;
-    var tg=$('tg').value.trim(); var tgBad=false;
-    if(tg){var t=tg.replace(/^@/,''); tgBad=!/^[A-Za-z0-9_]{5,32}$/.test(t);}
-    ok=flag('e_tg',tgBad)&&ok;
     if(!EDIT) ok=flag('e_pid',!/^[0-9]{8,12}$/.test($('pid').value))&&ok;
     var ph=$('ph').value.trim(); var phBad=false;
     if(ph){phBad=normPhone(ph)===null;}
@@ -146,8 +133,7 @@ button:disabled{opacity:.55}
   $('f').addEventListener('submit',function(ev){
     ev.preventDefault();
     if(!validate()){var b=document.querySelector('.msg.on');if(b)b.scrollIntoView({block:'center',behavior:'smooth'});return;}
-    var tg=$('tg').value.trim().replace(/^@/,'');
-    var data={v:1,edit:EDIT,full_name:$('fn').value.trim().replace(/\s+/g,' '),username:tg,partner_id:EDIT?'':$('pid').value,
+    var data={v:1,edit:EDIT,full_name:$('fn').value.trim().replace(/\s+/g,' '),username:'',partner_id:EDIT?'':$('pid').value,
       phone:normPhone($('ph').value),country:$('co').value==='other'?$('co2').value.trim():'Россия',
       city:$('ci').value.trim(),consent:true};
     if(inTg){ try{tgw.sendData(JSON.stringify(data));}catch(e){$('test').textContent='Не удалось отправить. Закройте окно и откройте анкету ещё раз.';$('test').classList.add('on');} }
