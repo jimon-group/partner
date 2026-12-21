@@ -294,4 +294,15 @@ d.classList.toggle('on',on);d.setAttribute('aria-hidden',on?'false':'true');d.fi
 function q(){if(!t){t=true;requestAnimationFrame(u);}}
 addEventListener('scroll',q,{passive:true});addEventListener('resize',q);u();})();
 </script>
+<script>
+/* Реферальный номер партнёра: приходит в адресе (?ref=1234567890), запоминается в браузере.
+   С номером кнопки «Обсудить партнёрство» открывают бота с привязкой к этому партнёру, ссылки на каталог получают тот же номер.
+   Без номера всё работает как раньше. */
+(function(){var R='';try{var q=new URLSearchParams(location.search).get('ref');
+if(q&&/^\d{8,12}$/.test(q)){R=q;try{localStorage.setItem('jref',q)}catch(e){}}
+else{try{var v=localStorage.getItem('jref');if(v&&/^\d{8,12}$/.test(v))R=v}catch(e){}}}catch(e){}
+if(!R)return;
+document.querySelectorAll('a[href^="https://t.me/Nikitin_Maksim"],a[href="https://t.me/nasledie_kitaya_bot?start=src_partner"]').forEach(function(a){a.href='https://t.me/nasledie_kitaya_bot?start=ref_'+R});
+document.querySelectorAll('a[href="https://nasledie-kitaya.ru/"]').forEach(function(a){a.href='https://nasledie-kitaya.ru/?ref='+R});})();
+</script>
 </body></html>
