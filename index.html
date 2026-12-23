@@ -504,6 +504,33 @@ main .may a.btn.tobot{display:inline-flex!important;align-items:center;gap:12px;
 .bouquet>img{-webkit-mask-image:linear-gradient(#000 82%,transparent 99%),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)!important;-webkit-mask-composite:source-in!important;mask-image:linear-gradient(#000 82%,transparent 99%),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)!important;mask-composite:intersect!important}
 
 @media(min-width:861px){main section.may{column-gap:88px!important}}
+
+@media(max-width:600px){
+ .top{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px!important;padding-left:12px!important;padding-right:12px!important}
+ .top .brand{flex:1 1 0!important;min-width:0!important;display:flex;align-items:center;gap:8px!important}
+ .top .brand .seal{width:34px!important;height:34px!important;font-size:19px!important;flex:none!important}
+ .top .brand b{font-size:clamp(16px,5vw,21px)!important;line-height:1.1!important;white-space:normal!important;min-width:0;letter-spacing:0!important}
+ .top .join{flex:none!important;right:0!important;font-size:13px!important;padding:8px 9px!important;white-space:nowrap}
+}
+
+@media(max-width:600px){
+ .dock{background:#f5efe2!important;padding:8px 14px calc(8px + env(safe-area-inset-bottom))!important}
+ .dock .btn{padding:12px!important}
+ main section.may{display:flex!important;flex-direction:column}
+ main section.may>.may-f{display:block!important;order:-1;width:200px!important;max-width:60%!important;margin:0 auto 14px!important}
+ main section.may>.may-f img{display:block;width:100%!important;height:auto!important}
+ main section.ways{padding-bottom:4px!important}
+ main section.who2{padding-top:0!important;margin-top:0!important}
+ main .who2 details.dt{margin:0!important}
+ main .who2 details.dt>summary{display:flex!important;justify-content:space-between;align-items:center;text-align:left;margin:0!important;padding:14px!important;font-family:var(--display)!important;font-size:22px!important;font-weight:600!important}
+ main section .cta-row a.btn,main section a.btn.tobot{display:flex!important;width:100%!important;box-sizing:border-box;justify-content:center}
+}
+
+@media(max-width:600px){
+ main h1,main h1 .ln{white-space:normal!important;max-width:100%!important;min-width:0!important}
+ main h1{overflow-wrap:break-word}
+ main section,main section>*{min-width:0}
+}
 </style></head><body><script>document.addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!=='IMG')return;var n=+(i.dataset.try||0),s=i.getAttribute('src');if(!s||n>1||s.indexOf('img/')!==0)return;i.dataset.try=n+1;var j=s.split('?')[0].replace('.webp','.jpg');setTimeout(function(){i.src=j+'?r='+(n+1)},n*1500)},true);</script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
